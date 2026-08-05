@@ -1,0 +1,223 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/>```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>W ❤️ A - Love Letter</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    background: linear-gradient(135deg, #ffd6e7, #fff0f5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: "Georgia", serif;
+}
+
+/* Container */
+.container {
+    position: relative;
+    width: 330px;
+    height: 300px;
+}
+
+/* Envelope */
+.envelope {
+    position: absolute;
+    width: 300px;
+    height: 200px;
+    left: 15px;
+    top: 70px;
+    background: #e91e63;
+    border-radius: 8px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    cursor: pointer;
+    transition: transform 0.5s;
+}
+
+/* Envelope front */
+.envelope::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    border-bottom: 110px solid #c2185b;
+    z-index: 3;
+}
+
+/* Envelope flap */
+.flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    border-top: 115px solid #ad1457;
+    transform-origin: top;
+    transition: transform 1s ease;
+    z-index: 5;
+}
+
+/* Names */
+.names {
+    position: absolute;
+    z-index: 6;
+    width: 100%;
+    top: 135px;
+    text-align: center;
+    color: white;
+    font-size: 34px;
+    font-weight: bold;
+    letter-spacing: 8px;
+}
+
+/* Letter */
+.letter {
+    position: absolute;
+    width: 260px;
+    height: 180px;
+    background: #fffdf7;
+    left: 35px;
+    top: 85px;
+    border-radius: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    transition: all 1.2s ease;
+    z-index: 2;
+    opacity: 0;
+}
+
+.letter h1 {
+    color: #e91e63;
+    font-size: 30px;
+    font-family: cursive;
+}
+
+/* Click instruction */
+.instruction {
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    top: 285px;
+    color: #9c1748;
+    font-size: 15px;
+}
+
+/* OPEN ANIMATION */
+.container.open .flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.container.open .letter {
+    opacity: 1;
+    top: -55px;
+    z-index: 4;
+}
+
+.container.open .names {
+    opacity: 0;
+}
+
+.container.open .envelope {
+    transform: translateY(45px);
+}
+
+/* Heart animation */
+.heart {
+    position: fixed;
+    bottom: -30px;
+    color: #e91e63;
+    font-size: 20px;
+    animation: floatUp 5s linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-110vh) scale(1.8);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="loveEnvelope">
+
+    <div class="letter">
+        <h1>❤️ I Love You ❤️</h1>
+    </div>
+
+    <div class="envelope" onclick="openEnvelope()">
+        <div class="flap"></div>
+
+        <div class="names">
+            W ❤️ A
+        </div>
+    </div>
+
+    <div class="instruction">
+        💌 Tap the envelope
+    </div>
+
+</div>
+
+<script>
+
+function openEnvelope() {
+    document.getElementById("loveEnvelope")
+    .classList.toggle("open");
+}
+
+/* Floating hearts */
+function createHeart() {
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 25) + "px";
+    heart.style.animationDuration = (3 + Math.random() * 4) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 7000);
+}
+
+setInterval(createHeart, 500);
+
+</script>
+
+</body>
+</html>
+```
